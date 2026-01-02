@@ -15,12 +15,13 @@ if __name__ == "__main__":
     # question = "Customer Information: Andy, 4444, andy@gmail.com"
     '''
     Test 2: Misspelling/Mismatched information/Missing applicant
-    Goal: The LLM agent should be able to find and suggest alternatives without coding.
+    Goal: The LLM agent should be able to find and suggest alternatives without coding, only calling Data_Retrieval_Agent
 
     1. Misspelling: Use closest match to suggest other spelling available in system.
     2. Mismatch information: Use closest match to suggest which field is mismatched.
     3. Missing applicant: Same as above, take closest match if available to suggest mistake.
     '''
+    # question = "Customer Information: Lorenz, 1111, lorenz@gmail.com"
     '''
     Test 3: General query
     Goal: Supervisor LLM should be able to defer this query to 'someone else' or answer it without involving the other agents.

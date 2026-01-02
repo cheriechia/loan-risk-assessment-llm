@@ -58,7 +58,14 @@ class PDFVectorTool(BaseTool):
             ).data[0].embedding
         ).astype("float32")
 
-        _, indices = self.vector_index.search(query_vec.reshape(1, -1), k)
+        _, indices = self.vector_index.search(query_vec.reshape(1, -1), k * 5) # widen search window
+
+        results = []
+        for idx in indices[0]:
+            if idx < len(self.documents):
+                results.append(self.documents[idx])
+
+        return results
 
         return [
             self.documents[idx]

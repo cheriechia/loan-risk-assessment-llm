@@ -3,7 +3,7 @@
     "text": "Bank Loan Interest Rate \nThe table below provides the interest rates for initiating a bank loan based on the \ncustomer\u2019s overall risk. \n \nOverall Risk Interest Rate \nLow 3.175 % \nMedium 4.885 % \nHigh 6.325 % \n \nNote: If the risk is between the categories, be conservative in the risk and interest rate.",
     "policy_name": "bank loan interest rate policy jan 2025.pdf",
     "version": 0,
-    "effective_date": null,
+    "effective_date": "2025-01-01",
     "is_latest": true,
     "source_file": "Bank Loan Interest Rate Policy Jan 2025.pdf",
     "page": 0
@@ -12,7 +12,7 @@
     "text": "Bank Loan Interest Rate \nThe table below provides the interest rates for initiating a bank loan based on the \ncustomer\u2019s overall risk. \n \nOverall Risk Interest Rate \nLow 3.175 % \nMedium 4.885 % \nHigh 6.325 % \n \nNote: If the risk is between the categories, be conservative in the risk and interest rate.",
     "policy_name": "bank loan interest rate policy nov 2025.pdf",
     "version": 0,
-    "effective_date": null,
+    "effective_date": "2025-11-01",
     "is_latest": true,
     "source_file": "Bank Loan Interest Rate Policy Nov 2025.pdf",
     "page": 0
@@ -21,7 +21,7 @@
     "text": "Bank Loan Overall Risk \nThe table below provides the overall risk for initiating a bank loan based on the customer\u2019s \ncredit score and account status. \n \nCredit Score Account Status Overall Risk \n300 \u2013 674 Delinquent High \n675 - 749 Delinquent High \n750 - 850 Delinquent Medium \n300 \u2013 674 Closed High \n675 - 749 Closed Medium \n750 - 850 Closed Low \n300 \u2013 674 Good-standing Medium \n675 - 749 Good-standing Medium \n750 - 850 Good-standing Low",
     "policy_name": "bank loan overall risk policy jan 2025.pdf",
     "version": 0,
-    "effective_date": null,
+    "effective_date": "2025-01-01",
     "is_latest": true,
     "source_file": "Bank Loan Overall Risk Policy Jan 2025.pdf",
     "page": 0
@@ -30,7 +30,7 @@
     "text": "Bank Loan Overall Risk \nThe table below provides the overall risk for initiating a bank loan based on the customer\u2019s \ncredit score and account status. \n \nCredit Score Account Status Overall Risk \n300 \u2013 674 Delinquent High \n675 - 749 Delinquent High \n750 - 850 Delinquent Medium \n300 \u2013 674 Closed High \n675 - 749 Closed Medium \n750 - 850 Closed Low \n300 \u2013 674 Good-standing Medium \n675 - 749 Good-standing Medium \n750 - 850 Good-standing Low",
     "policy_name": "bank loan overall risk policy nov 2025.pdf",
     "version": 0,
-    "effective_date": null,
+    "effective_date": "2025-11-01",
     "is_latest": true,
     "source_file": "Bank Loan Overall Risk Policy Nov 2025.pdf",
     "page": 0

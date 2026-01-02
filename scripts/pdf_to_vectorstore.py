@@ -8,6 +8,7 @@ import faiss
 import os
 import re
 from datetime import datetime
+from collections import defaultdict
 from dotenv import load_dotenv
 
 # --------------------------------------------------
@@ -31,16 +32,46 @@ def parse_version(filename: str) -> int:
 
 def parse_date(filename: str):
     """Extract YYYY-MM-DD from filename if present"""
-    match = re.search(r"(\d{4}-\d{2}-\d{2})", filename)
+    match = re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})", pdf_file.name)
     if match:
-        return match.group(1)
-    return None
+        month_str, year_str = match.groups()
+        effective_date = datetime.strptime(f"{month_str} {year_str}", "%b %Y").date()
+    else:
+        effective_date = None
+    return effective_date
 
 
 def parse_policy_name(filename: str) -> str:
     """loan_policy_v3_2024-09-01.pdf → loan_policy"""
     return filename.lower().split("_v")[0]
 
+def mark_latest_policies(documents):
+    """
+    Adds `is_latest` = True to the most recent version of each policy.
+    
+    Expects each document dict to have:
+        - 'policy_name' (base name without date)
+        - 'effective_date' (ISO string or None)
+    
+    Modifies the documents list in-place.
+    """
+    # Group documents by base policy name
+    policies = defaultdict(list)
+    for doc in documents:
+        # remove date suffix from policy name
+        base_name = doc["policy_name"].rsplit(" ", 1)[0]
+        policies[base_name].append(doc)
+    
+    # Mark the latest by effective_date
+    for base_name, docs in policies.items():
+        latest_doc = max(
+            docs,
+            key=lambda x: datetime.fromisoformat(x["effective_date"])
+            if x["effective_date"] else datetime.min
+        )
+        latest_doc["is_latest"] = True
+    
+    return documents
 
 # --------------------------------------------------
 # 1️⃣ Identify latest policy versions
@@ -71,7 +102,8 @@ for pdf_file in pdf_folder.glob("*.pdf"):
     policy_name = parse_policy_name(pdf_file.name)
     version = parse_version(pdf_file.name)
     effective_date = parse_date(pdf_file.name)
-    is_latest = pdf_file.name == policy_versions[policy_name]["filename"]
+    effective_date = effective_date.isoformat() if effective_date else None # convert for comparison
+    # is_latest = pdf_file.name == policy_versions[policy_name]["filename"]
 
     for d in split_docs:
         documents.append({
@@ -79,10 +111,13 @@ for pdf_file in pdf_folder.glob("*.pdf"):
             "policy_name": policy_name,
             "version": version,
             "effective_date": effective_date,
-            "is_latest": is_latest,
+            "is_latest": False,
             "source_file": pdf_file.name,
             "page": d.metadata.get("page")
         })
+
+# Mark all latest chunks
+documents = mark_latest_policies(documents)
 
 # --------------------------------------------------
 # 3️⃣ Embed text chunks
