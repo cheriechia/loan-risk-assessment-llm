@@ -1,8 +1,8 @@
 from crewai import Agent
 from utils.llm import llm
 
-Summary_Agent = Agent(
-    role="SummaryAgent",
+Final_Decision_Agent = Agent(
+    role="FinalDecisionAgent",
     goal="Summarize all information and make the final loan decision.",
     backstory=(
         "You are a senior bank risk analyst responsible for making the FINAL loan decision. "

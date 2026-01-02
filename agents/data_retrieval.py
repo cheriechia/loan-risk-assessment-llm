@@ -1,32 +1,35 @@
 from crewai import Agent
 from utils.llm import llm
-from tools import CSVTool
+from tools import DatabaseTool
 
-credit_tool = CSVTool(
+credit_tool = DatabaseTool(
     name="CreditScoreTool",
     description="Fetch credit score",
-    csv_path="database/credit_scores.csv",
+    db_path="database/credit_scores.db",
+    table_name="credit_scores",
     valid_columns=["id", "name", "email"]
 )
 
-account_tool = CSVTool(
+account_tool = DatabaseTool(
     name="AccountStatusTool",
     description=(
         "Fetch account status and applicant metadata such as nationality. "
         "Nationality refers to citizenship, not residency or Permanent Residency (PR) status."
     ),
-    csv_path="database/account_status.csv",
+    db_path="database/account_status.db",
+    table_name="account_status",
     valid_columns=["id", "name", "email"]
 )
 
-pr_tool = CSVTool(
+pr_tool = DatabaseTool(
     name="GovernmentPRTool",
     description=(
         "Fetch Permanent Residency (PR) status from government records."
         "PR status refers to immigration / residency status ONLY. "
         "It is NOT related to payment behavior, payment history, or repayment status."
     ),
-    csv_path="database/government_pr_status.csv",
+    db_path="database/government_pr_status.db",
+    table_name="pr_status",
     valid_columns=["id", "name", "email"]
 )
 
