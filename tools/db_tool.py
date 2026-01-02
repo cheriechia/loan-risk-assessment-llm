@@ -1,18 +1,5 @@
 import sqlite3
 from crewai.tools import BaseTool
-
-# class DatabaseTool(BaseTool):
-#     def __init__(self, db_path):
-#         self.db_path = db_path
-
-#     def query(self, sql: str):
-#         conn = sqlite3.connect(self.db_path)
-#         cursor = conn.cursor()
-#         cursor.execute(sql)
-#         rows = cursor.fetchall()
-#         conn.close()
-#         return rows
-
 from pydantic import BaseModel, Field, model_validator
 
 class DBQueryInput(BaseModel):
