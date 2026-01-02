@@ -10,9 +10,9 @@ if __name__ == "__main__":
     2. Recommend, PR, 4.885%
     3. Don't recommend, not PR.
     '''
-    # question = "Customer Information: Loren, 1111, loren@gmail.com"
+    question = "Customer Information: Loren, 1111, loren@gmail.com"
     # question = "Customer Information: Matt, 2222, matt@yahoo.com"
-    question = "Customer Information: Andy, 4444, andy@gmail.com"
+    # question = "Customer Information: Andy, 4444, andy@gmail.com"
     '''
     Test 2: Misspelling/Mismatched information/Missing applicant
     Goal: The LLM agent should be able to find and suggest alternatives without coding.
