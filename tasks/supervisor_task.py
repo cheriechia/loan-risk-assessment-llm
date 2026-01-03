@@ -62,7 +62,7 @@ from agents import Router_Agent #Supervisor_Agent
 
 router_task = Task(
     description=(
-        "Analyze the user's {question} and decide ONE action:\n\n"
+        "Analyze the user's question: '{question}', and decide ONE action:\n\n"
 
         "A) ROUTE: LOAN_EVALUATION\n"
         "- Question refers to a specific applicant\n"

@@ -4,8 +4,8 @@ from agents.data_retrieval import Data_Retrieval_Agent
 from agents.risk_lookup import Risk_Lookup_Agent
 from agents.final_decision import Final_Decision_Agent
 from tasks.supervisor_task import router_task #supervisor_task
-from tasks.data_retrieval_task import data_retrieval_task
-from tasks.risk_lookup_task import risk_lookup_task
+from tasks.data_retrieval_task import data_retrieval_task, extract_identifiers_task
+from tasks.risk_lookup_task import applicant_risk_lookup_task, general_risk_lookup_task
 from tasks.final_decision_task import final_decision_task
 
 # loan_crew = Crew(
@@ -54,23 +54,24 @@ loan_crew = Crew(
         Final_Decision_Agent
     ],
     tasks=[
+        extract_identifiers_task,
         data_retrieval_task,
-        risk_lookup_task,
+        applicant_risk_lookup_task,
         final_decision_task
     ],
-    verbose=False
+    verbose=True
 )
 
 risk_only_crew = Crew(
     agents=[Risk_Lookup_Agent],
-    tasks=[risk_lookup_task],
+    tasks=[general_risk_lookup_task],
     verbose=False
 )
 
 router_crew = Crew(
     agents=[Router_Agent],
     tasks=[router_task],
-    verbose=False
+    verbose=True
 )
 
 
@@ -95,7 +96,7 @@ def run_system(question: str):
     if router_output.startswith("ROUTE: LOAN_EVALUATION"):
         return loan_crew.kickoff(inputs={"question": question})
 
-    elif router_output.startswith("ROUTE: RISK_LOOKUP_ONLY"):
+    elif router_output.startswith("ROUTE: RISK_POLICY_ONLY"):
         return risk_only_crew.kickoff(inputs={"question": question})
 
     elif router_output.startswith("ROUTE: GENERAL_RESPONSE"):

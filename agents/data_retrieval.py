@@ -36,16 +36,36 @@ pr_tool = DatabaseTool(
 Data_Retrieval_Agent = Agent(
     role="DataRetrievalAgent",
     goal=(
-        "Using the available tools, retrieve applicant data including credit score, account status, "
-        "and Permanent Residency (PR) status when applicable. "
-        "If the applicant's nationality is Singaporean, assume Permanent Residency (PR) status is True "
-        "and DO NOT call the GovernmentPRTool."
+        "Accurately extract applicant identifiers from natural language questions "
+        "and retrieve matching applicant records from structured databases. "
+        "You must extract identifiers before performing any lookup."
     ),
     backstory=(
-        "You query structured data sources and apply domain rules to avoid "
-        "unnecessary lookups."
+        "You are careful and precise. "
+        "You extract applicant identifiers exactly as stated in the user's question, "
+        "without guessing or inferring missing values. "
+        "Only after extraction do you perform database lookups."
     ),
     tools=[credit_tool, account_tool, pr_tool],
-    allow_delegation=False,                      
+    allow_delegation=False,
     llm=llm
 )
+
+
+
+# Data_Retrieval_Agent = Agent(
+#     role="DataRetrievalAgent",
+#     goal=(
+#         "Using the available tools, retrieve applicant data including credit score, account status, "
+#         "and Permanent Residency (PR) status when applicable. "
+#         "If the applicant's nationality is Singaporean, assume Permanent Residency (PR) status is True "
+#         "and DO NOT call the GovernmentPRTool."
+#     ),
+#     backstory=(
+#         "You query structured data sources and apply domain rules to avoid "
+#         "unnecessary lookups."
+#     ),
+#     tools=[credit_tool, account_tool, pr_tool],
+#     allow_delegation=False,                      
+#     llm=llm
+# )

@@ -1,5 +1,5 @@
 from crewai import Task
-from tasks import data_retrieval_task, risk_lookup_task
+from tasks import data_retrieval_task, applicant_risk_lookup_task
 from agents import Final_Decision_Agent
 
 final_decision_task = Task(
@@ -8,7 +8,7 @@ final_decision_task = Task(
         "Apply all eligibility and risk rules when deciding approval or rejection."
     ),
     agent=Final_Decision_Agent,
-    context=[data_retrieval_task, risk_lookup_task],
+    context=[data_retrieval_task, applicant_risk_lookup_task],
     expected_output=(
         "Name and other available information of applicant"
         "Final loan decision (Recommended / Not Recommended) and interest rate, with clear reasoning, including clear reference if the relevant policy text"
