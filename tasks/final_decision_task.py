@@ -9,5 +9,8 @@ final_decision_task = Task(
     ),
     agent=Final_Decision_Agent,
     context=[data_retrieval_task, risk_lookup_task],
-    expected_output="Final loan decision (Recommended / Not Recommended) and interest rate, with clear reasoning, including clear reference if the relevant policy text"
+    expected_output=(
+        "Name and other available information of applicant"
+        "Final loan decision (Recommended / Not Recommended) and interest rate, with clear reasoning, including clear reference if the relevant policy text"
+    )
 )
