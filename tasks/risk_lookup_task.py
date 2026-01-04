@@ -92,7 +92,7 @@ applicant_risk_lookup_task = Task(
         "Do NOT include reasoning or explanations outside the JSON."
     ),
     agent=Risk_Lookup_Agent,
-    context=[data_retrieval_task],  # 👈 IMPORTANT: this is the real source of truth
+    context=[data_retrieval_task], 
     expected_output="Structured policy-based risk assessment JSON."
 )
 

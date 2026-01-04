@@ -11,7 +11,7 @@ if __name__ == "__main__":
     2. Recommend, PR, 4.885%
     3. Don't recommend, not PR.
     '''
-    # question = "Customer Information: Loren, 1111, loren@gmail.com"
+    question = "Customer Information: Loren, 1111, loren@gmail.com"
     # question = "Customer Information: Matt, 2222, matt@yahoo.com"
     # question = "Customer Information: Andy, 4444, andy@gmail.com"
     
@@ -27,7 +27,7 @@ if __name__ == "__main__":
     1. Misspelling or Mismatched information: Use closest match to suggest error.
     2. Missing applicant: Same as above, take closest match if available to suggest mistake.
     '''
-    question = "Customer Information: Hilda, 3333, hilda@gmail.com"
+    # question = "Customer Information: Hilda, 3333, hilda@gmail.com"
     # question = "Customer Information: Kit, 5555, kit@yahoo.com"
     # question = "Can you tell me if this applicant is high risk? Jeff, 6666, jeff@gmail.com"
 

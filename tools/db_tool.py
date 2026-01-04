@@ -63,6 +63,13 @@ class DatabaseTool(BaseTool):
         conditions = []
         params = []
 
+        # Check for 1 candidate
+        if isinstance(id, list) or isinstance(name, list):
+            return {
+                "status": "error",
+                "message": "Multiple candidates provided. Tool accepts single record only."
+            }
+
         if id and "id" in self.valid_columns:
             conditions.append("id = ?")
             params.append(id)
