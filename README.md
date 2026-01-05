@@ -11,10 +11,10 @@
 To analyze the given loan risk assessment workflow, identify the pain points, and propose a GenAI-powered or agentic AI solution that can address these challenges — particularly around unstructured data interfaces, dynamic document retrieval, and multi-system orchestration.
 
 ## Prototype Flowchart
-![alt text](genAIflowchart-1.png)
+![flowchart](genAIflowchart.png)
 
 ## File Structure
-![alt text](image.png)
+![file structure](image.png)
 
 ## How to use this code
 First, unzip everything into a new folder.
