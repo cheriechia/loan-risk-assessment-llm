@@ -7,7 +7,6 @@ loan-risk-assessment-llm
 ¦   main.py
 ¦   README.md
 ¦   requirements.txt
-¦   
 ¦           
 +---agents
 ¦   	data_retrieval.py
@@ -23,8 +22,10 @@ loan-risk-assessment-llm
 ¦       
 +---policies
 ¦       Bank Loan Interest Rate Policy Jan 2025.pdf
+¦       Bank Loan Interest Rate Policy Jun 2025.pdf
 ¦       Bank Loan Interest Rate Policy Nov 2025.pdf
 ¦       Bank Loan Overall Risk Policy Jan 2025.pdf
+¦       Bank Loan Overall Risk Policy Jun 2025.pdf
 ¦       Bank Loan Overall Risk Policy Nov 2025.pdf
 ¦       
 +---scripts
@@ -37,7 +38,6 @@ loan-risk-assessment-llm
 ¦   	risk_lookup_task.py
 ¦   	router_task.py
 ¦   	__init__.py
-¦     
 ¦           
 +---tools
 ¦   	csv_tool.py
