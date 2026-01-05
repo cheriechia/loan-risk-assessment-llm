@@ -52,3 +52,5 @@ loan-risk-assessment-llm
 ¦       chunks.json
 ¦       faiss.index
         
+
+
