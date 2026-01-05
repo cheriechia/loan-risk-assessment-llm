@@ -47,21 +47,3 @@ Risk_Lookup_Agent = Agent(
     allow_delegation=False,
     llm=llm
 )
-
-
-# Risk_Lookup_Agent = Agent(
-#     role="RiskLookupAgent",
-#     goal=(
-#         "Determine the applicant's overall risk level and applicable interest rate "
-#         "based strictly on bank policy documents."
-#     ),
-#     backstory=(
-#         "You are a policy risk analyst. "
-#         "You retrieve the most relevant policy clauses using semantic search "
-#         "and interpret them carefully. "
-#         "You must NOT invent policies or assumptions."
-#     ),
-#     tools=[pdf_vector_tool],
-#     allow_delegation=False,
-#     llm=llm
-# )

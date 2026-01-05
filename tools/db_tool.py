@@ -22,42 +22,6 @@ class DatabaseTool(BaseTool):
     valid_columns: list[str]
 
     args_schema: type = DBQueryInput
-
-    # def _run(self, id=None, name=None, email=None):
-    #     conditions = []
-    #     params = []
-
-    #     if id and "id" in self.valid_columns:
-    #         conditions.append("id = ?")
-    #         params.append(id)
-
-    #     if name and "name" in self.valid_columns:
-    #         conditions.append("LOWER(name) = LOWER(?)")
-    #         params.append(name)
-
-    #     if email and "email" in self.valid_columns:
-    #         conditions.append("LOWER(email) = LOWER(?)")
-    #         params.append(email)
-
-    #     if not conditions:
-    #         return "No valid lookup fields provided."
-
-    #     where_clause = " AND ".join(conditions)
-    #     sql = f"SELECT * FROM {self.table_name} WHERE {where_clause};"
-
-    #     conn = sqlite3.connect(self.db_path)
-    #     cursor = conn.cursor()
-    #     cursor.execute(sql, params)
-
-    #     row = cursor.fetchone()
-    #     col_names = [desc[0] for desc in cursor.description]
-
-    #     conn.close()
-
-    #     if not row:
-    #         return "No matching record found."
-
-    #     return dict(zip(col_names, row))
     
     def _run(self, id=None, name=None, email=None):
         conditions = []
@@ -98,7 +62,7 @@ class DatabaseTool(BaseTool):
         row = cursor.fetchone()
         col_names = [desc[0] for desc in cursor.description]
 
-        # ✅ Exact match
+        # Exact match
         if row:
             conn.close()
             return {
@@ -107,7 +71,7 @@ class DatabaseTool(BaseTool):
                 "data": dict(zip(col_names, row))
             }
 
-        # ❌ No exact match → try closest match
+        # No exact match → try closest match
         # (simple fallback: search by ANY one field)
         fallback_conditions = []
         fallback_params = []
@@ -140,7 +104,7 @@ class DatabaseTool(BaseTool):
 
         conn.close()
 
-        # ❌ No match at all
+        # No match at all
         return {
             "status": "error",
             "match_type": "none",

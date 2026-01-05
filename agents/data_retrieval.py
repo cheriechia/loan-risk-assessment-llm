@@ -50,22 +50,3 @@ Data_Retrieval_Agent = Agent(
     allow_delegation=False,
     llm=llm
 )
-
-
-
-# Data_Retrieval_Agent = Agent(
-#     role="DataRetrievalAgent",
-#     goal=(
-#         "Using the available tools, retrieve applicant data including credit score, account status, "
-#         "and Permanent Residency (PR) status when applicable. "
-#         "If the applicant's nationality is Singaporean, assume Permanent Residency (PR) status is True "
-#         "and DO NOT call the GovernmentPRTool."
-#     ),
-#     backstory=(
-#         "You query structured data sources and apply domain rules to avoid "
-#         "unnecessary lookups."
-#     ),
-#     tools=[credit_tool, account_tool, pr_tool],
-#     allow_delegation=False,                      
-#     llm=llm
-# )

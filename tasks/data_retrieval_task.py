@@ -1,35 +1,6 @@
 from crewai import Task
-from tasks import router_task #supervisor_task
+from tasks import router_task 
 from agents import Data_Retrieval_Agent
-
-# extract_identifiers_task = Task(
-#     description=(
-#         "Extract applicant identifiers from the user's question.\n\n"
-#         "The identifiers may appear in natural language, for example:\n"
-#         "- \"name: Matt\"\n"
-#         "- \"ID of 2222\"\n"
-#         "- \"email is matt@yahoo.com\"\n\n"
-#         "Extract ONLY identifiers that are explicitly stated.\n\n"
-#         "Supported fields:\n"
-#         "- applicant_id (numeric or string ID)\n"
-#         "- name (person's name)\n"
-#         "- email (email address)\n\n"
-#         "Rules:\n"
-#         "- If a field is explicitly mentioned, extract it exactly\n"
-#         "- If a field is not explicitly mentioned, return null\n"
-#         "- DO NOT guess or infer missing values\n"
-#         "- DO NOT perform database lookups\n\n"   
-#     ),
-#     agent=Data_Retrieval_Agent,
-#     expected_output=(
-#         "Return EXACTLY this JSON and nothing else:\n"
-#         "{\n"
-#         "  \"applicant_id\": string | null,\n"
-#         "  \"name\": string | null,\n"
-#         "  \"email\": string | null\n"
-#         "}"
-#     )
-# )
 
 extract_identifiers_task = Task(
     description=(
@@ -82,8 +53,9 @@ data_retrieval_task = Task(
         "- FAILURE is a terminal state. Do NOT continue the workflow.\n"
         "Additional logic:\n"
         "- Retrieve credit score and account status\n"
-        "- If nationality is Singaporean, set Permanent Residency (PR) status = True and DO NOT call GovernmentPRTool\n"
+        "- If nationality is Singaporean, DO NOT call GovernmentPRTool\n"
         "- Otherwise, call GovernmentPRTool only if necessary\n\n"
+        "- If GovernmentPRTool shows Permanent Residency (PR) Status as True, set nationality = 'Singaporean PR'."
         "Return EXACTLY one of the following JSON and nothing else:\n\n"
         "SUCCESS:\n"
         "{\n"
@@ -93,7 +65,7 @@ data_retrieval_task = Task(
         "  'email': str,\n"
         "  'credit_score': int,\n"
         "  'account_status': str,\n"
-        "  'pr_status': bool\n"
+        "  'nationality': str\n"
         "}\n\n"
         "OR FAILURE:\n"
         "{\n"
@@ -107,19 +79,5 @@ data_retrieval_task = Task(
     expected_output="Verified applicant data or a safe termination message."
 )
 
-
-# data_retrieval_task = Task(
-#     description=(
-#         "Retrieve customer data using one or more of the following: "
-#         "ID, Name, Email. "
-#         "At least one will be provided. If more than one field is provided, match all fields."
-#         "IMPORTANT:"
-#         "- If the applicant cannot be exactly matched, do NOT proceed to RiskLookupAgent."
-#         "- Instead, provide suggestions for closest matches or missing fields."
-#         "- Terminate your workflow after the data retrieval step."
-
-#     ),
-#     agent=Data_Retrieval_Agent,
-#     context=[extract_identifiers_task],
-#     expected_output="Credit score, account status, Permanent Residency (PR) status."
-# )
+# "- If nationality is Singaporean, set Permanent Residency (PR) status = True and DO NOT call GovernmentPRTool\n"
+#         "- Otherwise, call GovernmentPRTool only if necessary\n\n"

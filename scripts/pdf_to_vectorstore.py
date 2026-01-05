@@ -103,7 +103,6 @@ for pdf_file in pdf_folder.glob("*.pdf"):
     version = parse_version(pdf_file.name)
     effective_date = parse_date(pdf_file.name)
     effective_date = effective_date.isoformat() if effective_date else None # convert for comparison
-    # is_latest = pdf_file.name == policy_versions[policy_name]["filename"]
 
     for d in split_docs:
         documents.append({

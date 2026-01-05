@@ -2,20 +2,6 @@ from crewai import Task
 from tasks import data_retrieval_task, applicant_risk_lookup_task
 from agents import Final_Decision_Agent
 
-# final_decision_task = Task(
-#     description=(
-#         "Combine retrieved applicant data and policy lookup results to make the FINAL loan decision. "
-#         "Apply all eligibility and risk rules when deciding approval or rejection."
-#         "If there is any error and suggestions, include them in the output."
-#     ),
-#     agent=Final_Decision_Agent,
-#     context=[data_retrieval_task, applicant_risk_lookup_task],
-#     expected_output=(
-#         "Name and other available information of applicant"
-#         "Final loan decision (Recommended / Not Recommended) and interest rate, with clear reasoning, including clear reference if the relevant policy text"
-#     )
-# )
-
 final_decision_task = Task(
     description=(
         "You are the FinalDecisionAgent. Your role is to produce the final user-facing output.\n\n"
@@ -39,7 +25,11 @@ final_decision_task = Task(
         "- If FAILURE, output a human-readable explanation including:\n"
         "  • reason for failure\n"
         "  • list of close matches or suggested corrections\n"
-        "- If SUCCESS, output a complete loan decision.\n"
+        "- If SUCCESS, output a complete loan decision including:\n"
+        "  • applicant details\n"
+        "  • risk assessment\n"
+        "  • policy citations\n"
+        "  • decision rationale\n"
         "- Do NOT drop or summarize suggestions.\n"
         "- Do NOT invent information.\n"
     ),
