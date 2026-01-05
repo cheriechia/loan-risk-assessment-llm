@@ -9,6 +9,15 @@
     "page": 0
   },
   {
+    "text": "Bank Loan Interest Rate \nThe table below provides the interest rates for initiating a bank loan based on the customer\u2019s overall \nrisk. O\nOverall Risk Interest Rate \nLow 2.123 % \nMedium 4.123 % \nHigh 6.123 % \n Note: If the risk is between the categories, be conservative in the risk and interest rate.",
+    "policy_name": "bank loan interest rate policy jun 2025.pdf",
+    "version": 0,
+    "effective_date": "2025-06-01",
+    "is_latest": true,
+    "source_file": "Bank Loan Interest Rate Policy Jun 2025.pdf",
+    "page": 0
+  },
+  {
     "text": "Bank Loan Interest Rate \nThe table below provides the interest rates for initiating a bank loan based on the \ncustomer\u2019s overall risk. \n \nOverall Risk Interest Rate \nLow 3.175 % \nMedium 4.885 % \nHigh 6.325 % \n \nNote: If the risk is between the categories, be conservative in the risk and interest rate.",
     "policy_name": "bank loan interest rate policy nov 2025.pdf",
     "version": 0,
@@ -24,6 +33,15 @@
     "effective_date": "2025-01-01",
     "is_latest": true,
     "source_file": "Bank Loan Overall Risk Policy Jan 2025.pdf",
+    "page": 0
+  },
+  {
+    "text": "Bank Loan Overall Risk \nThe table below provides the overall risk for initiating a bank loan based on the customer\u2019s credit \nscore and account status. C\nCredit Score Account Status Overall Risk \n300 \u2013 694 Delinquent High \n695 - 749 Delinquent High \n750 - 850 Delinquent Medium \n300 \u2013 694 Closed High \n695 - 749 Closed Medium \n750 - 850 Closed Low \n300 \u2013 694 Good-standing Medium \n695 - 749 Good-standing Medium \n750 - 850 Good-standing Low",
+    "policy_name": "bank loan overall risk policy jun 2025.pdf",
+    "version": 0,
+    "effective_date": "2025-06-01",
+    "is_latest": true,
+    "source_file": "Bank Loan Overall Risk Policy Jun 2025.pdf",
     "page": 0
   },
   {
