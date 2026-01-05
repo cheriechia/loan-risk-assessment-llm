@@ -8,7 +8,15 @@ def run_loan_assessment(user_input):
 
 gr.Interface(
     fn=run_loan_assessment,
-    inputs=gr.Textbox(label="Loan Application Query"),
-    outputs=gr.Textbox(label="Decision"),
+    inputs=gr.Textbox(
+        label="Loan Application Query",
+        lines=6,            
+        placeholder="Enter loan application details here..."
+    ),
+    outputs=gr.Textbox(
+        label="Decision",
+        lines=10            
+    ),
     title="Loan Risk Assessment System"
 ).launch()
+

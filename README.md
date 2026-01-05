@@ -1,7 +1,20 @@
 # Loan Risk Assessment with Generative AI
 
+## Table of Contents
+
+* [Assignment goal](#assignment-goal)
+* [Prototype Flowchart](#prototype-flowchart)
+* [File Structure](#file-structure)
+* [How to use this code](#how-to-use-this-code)
+
 ## Assignment goal
 To analyze the given loan risk assessment workflow, identify the pain points, and propose a GenAI-powered or agentic AI solution that can address these challenges — particularly around unstructured data interfaces, dynamic document retrieval, and multi-system orchestration.
+
+## Prototype Flowchart
+![alt text](genAIflowchart-1.png)
+
+## File Structure
+![alt text](image.png)
 
 ## How to use this code
 First, unzip everything into a new folder.
@@ -202,9 +215,23 @@ MISTRAL_API_KEY=API_KEY
 
 ### Run code
 #### Option 1: Run locally without deployment
-Go to main.py, manually change the 'question' variable to your question to the LLM.
-##### Step 1: Navigate to Your Project Folder
 
+##### Step 1: Navigate to Your Project Folder
+In your terminal:
+
+```bash
+cd path/to/your/project
+```
+#### Step 2: Modify your question manually
+Go to main.py, manually change the 'question' variable to your question to the LLM.
+
+#### Step 3: Run code
+```bash
+python main.py
+```
+
+#### Option 2: Simple deployment using Gradio
+##### Step 1: Navigate to Your Project Folder
 In your terminal:
 
 ```bash
@@ -212,5 +239,8 @@ cd path/to/your/project
 ```
 #### Step 2: Run code
 ```bash
-python main.py
+python app.py
 ```
+Ctrl+click the local URL provided in the terminal.
+#### Step 3: Type your question
+Key in your question/prompt into the input box and receive your output.

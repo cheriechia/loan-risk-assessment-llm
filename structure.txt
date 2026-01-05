@@ -1,0 +1,54 @@
+loan-risk-assessment-llm
+¦   .env
+¦   .gitignore
+¦   app.py
+¦   assignment_main.ipynb
+¦   crew.py
+¦   main.py
+¦   README.md
+¦   requirements.txt
+¦   
+¦           
++---agents
+¦   	data_retrieval.py
+¦   	final_decision.py
+¦   	risk_lookup.py
+¦  	router.py
+¦   	__init__.py   
+¦           
++---database
+¦       account_status.db
+¦       credit_scores.db
+¦       government_pr_status.db
+¦       
++---policies
+¦       Bank Loan Interest Rate Policy Jan 2025.pdf
+¦       Bank Loan Interest Rate Policy Nov 2025.pdf
+¦       Bank Loan Overall Risk Policy Jan 2025.pdf
+¦       Bank Loan Overall Risk Policy Nov 2025.pdf
+¦       
++---scripts
+¦       csv_to_sqlite.py
+¦       pdf_to_vectorstore.py
+¦       
++---tasks
+¦   	data_retrieval_task.py
+¦   	final_decision_task.py
+¦   	risk_lookup_task.py
+¦   	router_task.py
+¦   	__init__.py
+¦     
+¦           
++---tools
+¦   	csv_tool.py
+¦   	db_tool.py
+¦   	pdf_vector_tool.py
+¦   	__init__.py
+¦           
++---utils
+¦   	llm.py
+¦           
++---vectorstore
+¦       chunks.json
+¦       faiss.index
+        
