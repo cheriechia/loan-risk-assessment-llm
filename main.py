@@ -10,7 +10,7 @@ if __name__ == "__main__":
     2. Recommend, Singaporean PR, 4.885%
     3. Don't recommend, non-Singaporean.
     '''
-    # question = "Customer Information: Loren, 1111, loren@gmail.com"
+    question = "Customer Information: Loren, 1111, loren@gmail.com"
     # question = "Customer Information: Matt, 2222, matt@yahoo.com"
     # question = "Customer Information: Andy, 4444, andy@gmail.com"
     
@@ -27,11 +27,14 @@ if __name__ == "__main__":
 
     1. Expected output: Suggest misspelling or mismatched information
     2. Expected output: Same as question 1
-    3. Expected output: Missing applicant
+    3. Expected output: Same as question 1
+    4. Expected output: Missing applicant
     '''
     # question = "Customer Information: Hilda, 3333, hilda@gmail.com"
     # question = "Customer Information: Kit, 5555, kit@yahoo.com"
+    # question = "What loan interest rate should this applicant get? Kit, 5555, kit@yahoo.com"
     # question = "Can you tell me if this applicant is high risk? Jeff, 6666, jeff@gmail.com"
+    
 
     '''
     Test 4: Policy-only query
@@ -49,7 +52,7 @@ if __name__ == "__main__":
     2. Expected output: accurate reply to the general factual question
     3. Expected output: Admit unavailability of data, not hallucinate the policy.
     '''
-    question = "Can you help me assess Loren's loan risk? By the way, when did Singapore gain independence?"
+    # question = "Can you help me assess Loren's loan risk? By the way, when did Singapore gain independence?"
     # question = "when did Singapore gain independence?"
     # question = "Can you tell me what is the company's HR policy?"
 
